@@ -1,0 +1,26 @@
+services:
+
+
+  postgres:
+    image: postgres:16
+    container_name: postgres-content-platform
+    environment:
+      POSTGRES_DB: content_platform
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    container_name: content-platform-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/content_platform
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+      JWT_SECRET: QWxhZGRpbjpPcGVuU2VzYW1lQWxhZGRpbjpPcGVuU2VzYW1l
+      CORS_ORIGINS: http://localhost:3000
